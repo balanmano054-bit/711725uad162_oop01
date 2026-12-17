@@ -1,17 +1,13 @@
-class Book:
-    def __init__(self, title, author, copies=1):
-        self.title = title
-        self.author = author
-        self.copies = copies
+from book import Book
+from member import Member
 
-    def borrow(self):
-        if self.copies > 0:
-            self.copies -= 1
-            return True
-        return False
+fluent = Book("Fluent Python", "Luciano Ramalho", 2)
+print(fluent.describe())
+fluent.borrow()
+print(fluent.describe())
 
-    def give_back(self):
-        self.copies += 1
+asha = Member("Asha", 2)
+print(asha.name, "can borrow", asha.max_books, "books")
 
-    def describe(self):
-        return f"{self.title} by {self.author} ({self.copies} available)"
+boring = Book.from_line("Automate the Boring Stuff;Al Sweigart;1")
+print(boring.describe())
